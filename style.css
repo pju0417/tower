@@ -142,6 +142,9 @@ h2 {
   gap: 7px;
 }
 .card {
+  border: 1px solid #526b60;
+  border-radius: 6px;
+  padding: 7px 12px;
   text-align: left;
   line-height: 1.5;
 }
@@ -153,10 +156,7 @@ h2 {
   color: #d3dfcf;
   font-size: 13px;
 }
-.card[aria-pressed="true"] {
-  background: #43583e;
-  border-color: #f4db92;
-}
+
 .mergeActions {
   justify-content: flex-start;
   margin-top: 8px;

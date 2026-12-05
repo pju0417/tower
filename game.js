@@ -205,7 +205,7 @@ const waves = [
   [0, "장갑"],
   [2, "혼합"],
 ];
-let game, selection, first, second, speed, stage;
+let game, first, second, speed, stage;
 const ctx = $("canvas").getContext("2d");
 function msg(text) {
   $("#message").textContent = text;
@@ -222,56 +222,36 @@ function reset() {
     zones: [],
     serial: 0,
   };
-  selection = 6;
   first = second = null;
   speed = 1;
   stage = 0;
   $("#stage").value = "0";
   msg(
-    "타워 한 기는 30코인입니다. 공방에서 고른 뒤 빈 터의 ＋를 눌러 배치하세요.",
+    "빈 터의 ＋를 누르면 30코인으로 무작위 포탑이 나옵니다. 같은 값의 포탑 두 기를 눌러 합성하세요.",
   );
   shop();
   ui();
 }
-function shop() {
-  let groups =
+function availableTowers() {
+  const groups =
     stage === 0
       ? [0, 1, 2, ...(game.wave >= 2 ? [3] : [])]
       : stage === 1
         ? [4, 5, 6, 7]
         : [8, 9, 10, 11];
-  $("#cards").replaceChildren(
-    ...catalog
-      .filter((t) => groups.includes(t.group))
-      .map((t) => {
-        let b = document.createElement("button");
-        b.className = "card";
-        b.style.setProperty("--color", t.color);
-        b.setAttribute("aria-pressed", selection === t.id);
-        b.innerHTML =
-          "<b><i>" +
-          t.symbol +
-          "</i>" +
-          t.value +
-          " " +
-          t.name +
-          "</b><span>" +
-          t.desc +
-          "</span>";
-        b.onclick = () => {
-          selection = t.id;
-          first = second = null;
-          shop();
-          ui();
-          msg(t.value + " " + t.name + " · 빈 터를 눌러 배치하세요 (30코인).");
-        };
-        return b;
-      }),
-  );
+  return catalog.filter((type) => groups.includes(type.group));
+}
+function shop() {
+  $("#cards").replaceChildren(...availableTowers().map((type) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.style.setProperty("--color", type.color);
+    card.innerHTML = `<b><i>${type.symbol}</i>${type.value} ${type.name}</b><span>${type.desc}</span>`;
+    return card;
+  }));
 }
 $("#stage").onchange = (e) => {
   stage = Number(e.target.value);
-  selection = [0, 12, 24][stage];
   first = second = null;
   shop();
   ui();
@@ -303,10 +283,12 @@ function pick(i) {
   let t = game.towers[i];
   if (!t) {
     if (game.gold < 30) return msg("배치하려면 30코인이 필요합니다.");
+    const pool = availableTowers();
+    const drawn = pool[Math.floor(Math.random() * pool.length)];
     game.gold -= 30;
-    game.towers[i] = tower(selection);
+    game.towers[i] = tower(drawn.id);
     first = second = null;
-    msg("합성하려면 배치된 타워 두 기를 차례로 선택하세요.");
+    msg(`뽑은 포탑: ${drawn.value} ${drawn.name} · ${drawn.desc}`);
   } else if (first === null || first === i || second !== null) {
     first = first === i ? null : i;
     second = null;
@@ -386,7 +368,7 @@ function ui() {
       : "＋";
     b.title = b.ariaLabel = v
       ? v.value + " " + v.name + " Lv." + t.lv
-      : i + 1 + "번 빈 터";
+      : i + 1 + "번 빈 터 · 무작위 포탑 뽑기 (30코인)";
     if (v) b.style.setProperty("--color", v.color);
   });
   const panel = $("#merge");
