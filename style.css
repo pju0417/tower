@@ -1,0 +1,218 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #122b2c;
+  color: #f5f0da;
+  font:
+    16px system-ui,
+    sans-serif;
+}
+main {
+  width: min(1040px, 96vw);
+  margin: 20px auto 50px;
+}
+header,
+.command,
+.shophead,
+.stats,
+.mergeActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+header {
+  padding: 0 2px 16px;
+}
+small {
+  color: #d0bd8b;
+  letter-spacing: 0.13em;
+  font:
+    bold 12px Georgia,
+    serif;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font: 800 clamp(25px, 4vw, 39px) system-ui;
+  letter-spacing: -0.06em;
+}
+.stats {
+  gap: 20px;
+  color: #c6d6cc;
+}
+.stats b {
+  color: #ffe5a7;
+}
+.field {
+  position: relative;
+  border: 2px solid #aa976e;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #647848 url(arena.webp) center/100% 100%;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pad {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 2px solid #ffe4a7;
+  border-radius: 7px;
+  background: #675d40e8;
+  color: white;
+  font: bold clamp(12px, 1.5vw, 18px) system-ui;
+  box-shadow: 0 3px 0 #493b29;
+  min-width: 4%;
+  padding: 1px 3px;
+}
+.built {
+  background: #203d3b;
+  border-color: var(--color);
+}
+.pad em {
+  color: var(--color);
+  font-style: normal;
+}
+.pad sup {
+  font-size: 0.65em;
+}
+.chosen,
+.pad:focus-visible {
+  outline: 3px solid #fff;
+}
+.command,
+.shop,
+#merge {
+  padding: 15px 18px;
+  background: #203a37;
+  border: 1px solid #4f6556;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+.command strong {
+  display: block;
+  margin-top: 4px;
+}
+button,
+select {
+  font: inherit;
+  cursor: pointer;
+}
+button,
+select {
+  border: 1px solid #788676;
+  border-radius: 6px;
+  color: inherit;
+  background: #2d4842;
+  padding: 7px 12px;
+}
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid #ffde8a;
+}
+#go,
+.primary {
+  background: #e6d08c;
+  color: #273a2b;
+  font-weight: bold;
+}
+#message {
+  padding: 12px 4px 2px;
+  min-height: 38px;
+  color: #e0e5d1;
+}
+.shophead {
+  margin-bottom: 12px;
+}
+h2 {
+  font-size: 20px;
+}
+#cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+.card {
+  text-align: left;
+  line-height: 1.5;
+}
+.card b,
+.card span {
+  display: block;
+}
+.card span {
+  color: #d3dfcf;
+  font-size: 13px;
+}
+.card[aria-pressed="true"] {
+  background: #43583e;
+  border-color: #f4db92;
+}
+.mergeActions {
+  justify-content: flex-start;
+  margin-top: 8px;
+}
+.shop label {
+  font-size: 13px;
+}
+.card i {
+  font-style: normal;
+  color: var(--color);
+  padding-right: 5px;
+}
+@media (max-width: 650px) {
+  main {
+    margin-top: 9px;
+  }
+  .stats {
+    gap: 8px;
+    font-size: 12px;
+  }
+  .command,
+  .shop,
+  #merge {
+    padding: 9px;
+  }
+  .command strong {
+    font-size: 14px;
+  }
+  #cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  button {
+    padding: 6px;
+  }
+  .pad {
+    font-size: 11px;
+    border-width: 1px;
+  }
+  .field {
+    margin: 0 -1vw;
+  }
+  .command {
+    gap: 5px;
+  }
+}
+.built {
+  line-height: 1.08;
+  box-shadow:
+    0 3px 0 #433a29,
+    0 6px 9px #332c2060;
+  border-radius: 10px 10px 5px 5px;
+  padding: 3px 5px;
+}
+.pad small {
+  display: block;
+  letter-spacing: 0;
+  font: 600 9px system-ui;
+  color: #ffedbf;
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>수정섬 수비대 · 분수와 소수 타워 디펜스</title
+  ><link rel="stylesheet" href="style.css" />
+  <main>
+    <header>
+      <div>
+        <small>CRYSTAL ISLE</small>
+        <h1>수정섬 수비대</h1>
+      </div>
+      <div class="stats">
+        <span>웨이브 <b id="wave"></b></span><span>코어 <b id="life"></b></span
+        ><span>코인 <b id="gold"></b></span>
+      </div>
+    </header>
+    <section class="field">
+      <canvas
+        width="1000"
+        height="563"
+        aria-label="입구에서 위아래 두 길로 갈라져 수정 코어에서 만나는 전장"
+      ></canvas>
+      <div id="pads"></div>
+    </section>
+    <div class="command">
+      <div>
+        <small id="previewTitle">다음 습격</small><strong id="preview"></strong>
+      </div>
+      <div><button id="speed">속도 ×1</button> <button id="go"></button></div>
+    </div>
+    <section id="merge" hidden></section>
+    <p id="message" role="status"></p>
+    <section class="shop">
+      <div class="shophead">
+        <h2>타워 공방</h2>
+        <label
+          >수 탐험
+          <select id="stage">
+            <option value="0">1단계 · 분수와 소수</option>
+            <option value="1">2단계 · 자릿값</option>
+            <option value="2">3단계 · 다른 분모</option>
+          </select></label
+        >
+      </div>
+      <div id="cards"></div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</html>
